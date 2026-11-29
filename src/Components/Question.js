@@ -149,12 +149,12 @@ export default function Question({ question, questionIndex, testResults, setTest
 
     return (
         <div>
-            <h2 className='font-bold text-lg'>{question.name}</h2>
+            <h2 className='ui-title'>{question.name}</h2>
             <p className="whitespace-pre-line">{question.description}</p>
             <ul>
                 { audioTestBlocks}
             </ul>
-            <Button color='blue' onClick={handleAnswer} disabled={!submitEnabled}>{question.submitButtonText}</Button>
+            <Button className='ui-button' color='blue' onClick={handleAnswer} disabled={!submitEnabled}>{question.submitButtonText}</Button>
         </div>
     );
 }

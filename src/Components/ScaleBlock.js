@@ -12,7 +12,7 @@ export default function ScaleBlock({question, handleOptionSelect, audioIndex, qu
         return (
             <>
                 {question.scale.labels.map((option, optionIndex) => (
-                    <li key={audioIndex + '_' + optionIndex}>
+                    <li className="ui-label" key={audioIndex + '_' + optionIndex}>
                         <input className='mr-1'
                             type="radio"
                             name={`question-${audioIndex + '_' + questionIndex}`}
@@ -55,7 +55,7 @@ export default function ScaleBlock({question, handleOptionSelect, audioIndex, qu
         return (
         <Box className='flex flex-row' sx={{ width: 500, paddingX:5, wordWrap:"break-word" }}>
 
-            <p className="mr-2 translate-y-8">{question.scale.borderLabels? question.scale.borderLabels[0]: null}</p>
+            <p className="ui-label mr-2 translate-y-8">{question.scale.borderLabels? question.scale.borderLabels[0]: null}</p>
             <Slider
     
               aria-label="Temperature"
@@ -70,7 +70,7 @@ export default function ScaleBlock({question, handleOptionSelect, audioIndex, qu
               min={question.scale.range[0]}
               max={question.scale.range[1]}
             />
-            <p className="mr-2 translate-y-8">{question.scale.borderLabels? question.scale.borderLabels[1]: null}</p>
+            <p className="ui-label mr-2 translate-y-8">{question.scale.borderLabels? question.scale.borderLabels[1]: null}</p>
           </Box>
           
         )

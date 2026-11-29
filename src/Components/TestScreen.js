@@ -37,7 +37,7 @@ export default function TestScreen({questions}) {
     return (
         <Card className="flex justify-center items-center gap-4 p-8 max-w-[80%]">
         {
-            testComplete? <h1>Test Complete</h1>: 
+            testComplete? <h1 className="ui-title">Test Complete</h1>: 
             
                 <>
                     <Question question={questions[currentQuestion]}

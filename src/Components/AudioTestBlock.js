@@ -18,7 +18,7 @@ export default function AudioTestBlock({ question, audioPath, audioIndex, questi
 
     return (
         <div className='flex flex-col mb-8'>
-            <h2 className='mb-2 self-start'>{question.prompts[audioIndex]}</h2>
+            <h2 className='mb-2 self-start ui-prompt'>{question.prompts[audioIndex]}</h2>
             <div className='flex flex-row items-center justify-center gap-4 text-center' key={`div_${audioIndex}`}>
                 {isAudio ? (
                     <audio controls src={audioPath} key={audioIndex} className="flex flex-grow"/>

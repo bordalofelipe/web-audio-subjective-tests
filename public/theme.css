@@ -1,0 +1,16 @@
+/*
+  Visual customization. This file is loaded as-is (it is not bundled), so it can be
+  edited directly in the deployed folder without rebuilding.
+*/
+:root {
+  --font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+
+  --font-size-title: 1.125rem;   /* home title, question name */
+  --font-size-body: 1rem;        /* descriptions, messages */
+  --font-size-prompt: 1rem;      /* prompt shown above each audio */
+  --font-size-label: 0.875rem;   /* scale labels: slider marks and borders, options, dropdown */
+  --font-size-button: 0.875rem;
+
+  --font-weight-title: 700;
+  --font-weight-prompt: 500;
+}

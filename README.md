@@ -10,6 +10,9 @@ Please run ```npm install``` inside the repository folder to install all depende
 ## Setup
 All configuration and tests setup shall be done by modifying the file ```public/subjective_test_config.json```.
 
+## Appearance
+Font family, font sizes and weights are defined as CSS variables in ```public/theme.css```. This file is not bundled, so it can also be edited directly in a production build (the ```theme.css``` next to ```index.html```) without rebuilding.
+
 ## Running Tests
 
 In the project directory, you can run:
