@@ -1,6 +1,6 @@
 import Question from "./Question";
 import { useEffect, useState } from "react";
-import { Card, CardBody, CardHeader } from "@material-tailwind/react";
+import Card from "@mui/material/Card";
 import writeCSV  from "../utils/writeCSV";
 
 export default function TestScreen({questions}) {
@@ -35,7 +35,7 @@ export default function TestScreen({questions}) {
 
 
     return (
-        <Card className="ui-card flex justify-center items-center gap-4 p-8 max-w-[80%]">
+        <Card className="ui-card test-card">
         {
             testComplete? <h1 className="ui-title">Test Complete</h1>: 
             

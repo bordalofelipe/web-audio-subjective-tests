@@ -1,5 +1,10 @@
-import { Select, Option } from "@material-tailwind/react";
-import Box from '@mui/material/Box';
+import FormControl from '@mui/material/FormControl';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import Select from '@mui/material/Select';
 import Slider from '@mui/material/Slider';
 
 
@@ -8,40 +13,45 @@ function valuetext(value) {
   }
 
 export default function ScaleBlock({question, handleOptionSelect, audioIndex, questionIndex, selectedOptions}) {
+    const answered = selectedOptions[audioIndex] !== undefined && selectedOptions[audioIndex] !== '';
+
     if (question.scale.type === 'discrete') {
         return (
-            <>
+            <RadioGroup
+                row
+                name={`question-${audioIndex + '_' + questionIndex}`}
+                value={selectedOptions[audioIndex] ?? ''}
+                onChange={(e) => handleOptionSelect(e.target.value, audioIndex)}
+            >
                 {question.scale.labels.map((option, optionIndex) => (
-                    <li className="ui-label" key={audioIndex + '_' + optionIndex}>
-                        <input className='mr-1'
-                            type="radio"
-                            name={`question-${audioIndex + '_' + questionIndex}`}
-                            checked={selectedOptions[audioIndex] === option}
-                            onChange={() => handleOptionSelect(option, audioIndex)}
-                        />
-                        {option}
-                    </li>
+                    <FormControlLabel
+                        key={audioIndex + '_' + optionIndex}
+                        value={option}
+                        control={<Radio />}
+                        label={option}
+                    />
                 ))}
-            </>
+            </RadioGroup>
         )
     }
     if (question.scale.type === 'dropdown') {
+        const labelId = `select-label-${audioIndex}_${questionIndex}`;
         return (
-            <div className="w-[200px]">
+            <FormControl className="scale-dropdown" size="small">
+                <InputLabel id={labelId}>Select</InputLabel>
                 <Select
+                    labelId={labelId}
                     label="Select"
-                    value={selectedOptions[audioIndex]}
-                    onChange={(e) => handleOptionSelect(e, audioIndex)}
-                    size='md'
-                    className="text-left items-start content-start"
+                    value={selectedOptions[audioIndex] ?? ''}
+                    onChange={(e) => handleOptionSelect(e.target.value, audioIndex)}
                 >
                     {question.scale.labels.map((option, optionIndex) => (
-                        <Option className="text-left" key={audioIndex + '_' + optionIndex} value={option}>
+                        <MenuItem key={audioIndex + '_' + optionIndex} value={option}>
                             {option}
-                        </Option>
+                        </MenuItem>
                     ))}
                 </Select>
-            </div>
+            </FormControl>
         )
     }
     if (question.scale.type === 'continuous'){
@@ -53,26 +63,21 @@ export default function ScaleBlock({question, handleOptionSelect, audioIndex, qu
         })
 
         return (
-        <Box className='flex flex-row' sx={{ width: 500, paddingX:5, wordWrap:"break-word" }}>
-
-            <p className="ui-label self-end mr-4">{question.scale.borderLabels? question.scale.borderLabels[0]: null}</p>
+        <div className="scale-continuous">
+            <p className="ui-label">{question.scale.borderLabels? question.scale.borderLabels[0]: null}</p>
             <Slider
-    
               aria-label="Temperature"
               defaultValue={(question.scale.range[1]+question.scale.range[0])/2}
-            //   value={selectedOptions[audioIndex]}
               getAriaValueText={valuetext}
               valueLabelDisplay="auto"
               marks={marks}
-              onChange={(e) =>{console.log(e); handleOptionSelect(e.target.value, audioIndex)}}
-              //color={selectedOptions[audioIndex] && selectedOptions[audioIndex] !== '' ? 'primary':'gray'}
-              sx={{color: selectedOptions[audioIndex] && selectedOptions[audioIndex] !== '' ? 'var(--color-accent)':'gray'}}
+              onChange={(e) => handleOptionSelect(e.target.value, audioIndex)}
+              sx={{color: answered ? 'var(--color-accent)' : 'gray'}}
               min={question.scale.range[0]}
               max={question.scale.range[1]}
             />
-            <p className="ui-label self-end ml-4">{question.scale.borderLabels? question.scale.borderLabels[1]: null}</p>
-          </Box>
-          
+            <p className="ui-label">{question.scale.borderLabels? question.scale.borderLabels[1]: null}</p>
+        </div>
         )
     }
 

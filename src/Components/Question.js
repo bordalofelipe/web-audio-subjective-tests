@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@material-tailwind/react';
+import Button from '@mui/material/Button';
 import AudioTestBlock from './AudioTestBlock';
 import { getRandomIndexes, shuffle, shuffleArrayByIndexes } from '../utils/general';
 
@@ -150,11 +150,11 @@ export default function Question({ question, questionIndex, testResults, setTest
     return (
         <div>
             <h2 className='ui-title'>{question.name}</h2>
-            <p className="whitespace-pre-line">{question.description}</p>
+            <p className="pre-line">{question.description}</p>
             <ul>
                 { audioTestBlocks}
             </ul>
-            <Button className='ui-button' color='blue' onClick={handleAnswer} disabled={!submitEnabled}>{question.submitButtonText}</Button>
+            <Button variant="contained" onClick={handleAnswer} disabled={!submitEnabled}>{question.submitButtonText}</Button>
         </div>
     );
 }

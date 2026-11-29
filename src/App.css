@@ -1,3 +1,104 @@
 .App {
   text-align: center;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  padding-top: 2rem;
+  color: var(--color-text);
+}
+
+.App .ui-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  overflow: visible;
+  color: var(--color-text);
+}
+
+.App .test-card {
+  max-width: 80%;
+}
+
+.App .home-card {
+  align-self: center;
+  max-width: 100%;
+  text-align: start;
+}
+
+.App .ui-title {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+}
+
+.App .ui-prompt {
+  margin-bottom: 0.5rem;
+  align-self: flex-start;
+  font-size: var(--font-size-prompt);
+  font-weight: var(--font-weight-prompt);
+}
+
+.App .ui-label {
+  font-size: var(--font-size-label);
+  line-height: 1.43;
+  color: var(--color-label);
+}
+
+.App .pre-line {
+  white-space: pre-line;
+}
+
+.App .audio-block {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+}
+
+.App .audio-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.App .audio-player {
+  flex-grow: 1;
+}
+
+.App .text-signal {
+  flex-grow: 1;
+  padding: 0.5rem;
+  border: 1px solid #eeeeee;
+  border-radius: 0.25rem;
+  background-color: #f5f5f5;
+  text-align: left;
+}
+
+.App .scale-continuous {
+  display: flex;
+  flex-direction: row;
+  width: 500px;
+  padding: 0 2.5rem;
+  word-wrap: break-word;
+}
+
+.App .scale-continuous .ui-label:first-child {
+  align-self: flex-end;
+  margin-right: 1rem;
+}
+
+.App .scale-continuous .ui-label:last-child {
+  align-self: flex-end;
+  margin-left: 1rem;
+}
+
+.App .scale-dropdown {
+  width: 200px;
+  text-align: left;
 }

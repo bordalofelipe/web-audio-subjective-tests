@@ -17,13 +17,13 @@ export default function AudioTestBlock({ question, audioPath, audioIndex, questi
     const isAudio = typeof audioPath === 'string' && (audioPath.endsWith('.mp3') || audioPath.endsWith('.wav') || audioPath.endsWith('.ogg') || audioPath.endsWith('.aac'))
 
     return (
-        <div className='flex flex-col mb-8'>
-            <h2 className='mb-2 self-start ui-prompt'>{question.prompts[audioIndex]}</h2>
-            <div className='flex flex-row items-center justify-center gap-4 text-center' key={`div_${audioIndex}`}>
+        <div className='audio-block'>
+            <h2 className='ui-prompt'>{question.prompts[audioIndex]}</h2>
+            <div className='audio-row' key={`div_${audioIndex}`}>
                 {isAudio ? (
-                    <audio controls src={audioPath} key={audioIndex} className="flex flex-grow"/>
+                    <audio controls src={audioPath} key={audioIndex} className="audio-player"/>
                 ) : (
-                    <div className="flex flex-grow p-2 border rounded bg-gray-100 text-left">{audioPath}</div>
+                    <div className="text-signal">{audioPath}</div>
                 )}
                 {showScale &&
                     <ScaleBlock

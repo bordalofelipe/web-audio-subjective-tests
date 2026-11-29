@@ -1,15 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { Button, Card } from "@material-tailwind/react";
+import React from 'react';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
 function Home( {setHomeClear, homeInfo}) {
     
 
 
 
     return (
-        <Card className="ui-card flex justify-center items-center content-center self-center text-start gap-4 p-8 max-w-[100%]">
+        <Card className="ui-card home-card">
             <h1 className='ui-title'>{homeInfo.title}</h1>
-            <p className="whitespace-pre-line">{homeInfo.message}</p>
-            <Button className='ui-button' onClick={()=> {setHomeClear(true)}} color='blue'>{homeInfo.buttonText}</Button>
+            <p className="pre-line">{homeInfo.message}</p>
+            <Button variant="contained" onClick={()=> {setHomeClear(true)}}>{homeInfo.buttonText}</Button>
         </Card>
     );
 }

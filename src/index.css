@@ -1,6 +1,9 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: var(--font-family);
@@ -9,56 +12,23 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+audio {
+  display: block;
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
-}
-
-/* Material UI and Material Tailwind set their own font; make them follow the theme. */
-.App button,
-.App [role="combobox"],
-.App [role="listbox"],
-.App .MuiSlider-root .MuiSlider-markLabel,
-.App .MuiSlider-root .MuiSlider-valueLabel {
-  font-family: inherit;
-}
-
-.App .ui-title {
-  font-size: var(--font-size-title);
-  font-weight: var(--font-weight-title);
-}
-
-.App .ui-prompt {
-  font-size: var(--font-size-prompt);
-  font-weight: var(--font-weight-prompt);
-}
-
-.App .ui-label,
-.App .MuiSlider-root .MuiSlider-markLabel,
-.App [role="combobox"],
-.App [role="listbox"] li {
-  font-size: var(--font-size-label);
-}
-
-.App .ui-label,
-.App .MuiSlider-root .MuiSlider-markLabel {
-  color: var(--color-label);
-  letter-spacing: normal;
-}
-
-.App .ui-card {
-  color: var(--color-text);
-}
-
-.App .ui-button {
-  font-size: var(--font-size-button);
-  background-color: var(--color-accent);
-}
-
-.App .MuiSlider-root .MuiSlider-valueLabel {
-  background-color: var(--color-accent);
-}
-
-.MuiSlider-markLabel {
-  margin-left: 10%;
 }
