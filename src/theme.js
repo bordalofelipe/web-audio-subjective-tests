@@ -44,7 +44,6 @@ const theme = createTheme({
     },
     MuiSlider: {
       styleOverrides: {
-        valueLabel: { backgroundColor: 'var(--color-accent)' },
         markLabel: {
           fontSize: 'var(--font-size-label)',
           color: 'var(--color-label)',

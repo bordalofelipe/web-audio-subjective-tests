@@ -69,7 +69,7 @@ export default function ScaleBlock({question, handleOptionSelect, audioIndex, qu
               aria-label="Temperature"
               defaultValue={(question.scale.range[1]+question.scale.range[0])/2}
               getAriaValueText={valuetext}
-              valueLabelDisplay="auto"
+              valueLabelDisplay="off"
               marks={marks}
               onChange={(e) => handleOptionSelect(e.target.value, audioIndex)}
               sx={{color: answered ? 'var(--color-accent)' : 'gray'}}
