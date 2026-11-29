@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Button from '@mui/material/Button';
 import AudioTestBlock from './AudioTestBlock';
 import { getRandomIndexes, shuffle, shuffleArrayByIndexes } from '../utils/general';
@@ -7,19 +7,13 @@ export default function Question({ question, questionIndex, testResults, setTest
     const [selectedOptions, setSelectedOptions] = useState([]);
     const [submitEnabled, setSubmitEnabled] = useState(false);
     const [audioTestBlocks, setAudioTestBlocks] = useState([]);
-    const [randomIndexes, setRandomIndexes] = useState([]);
+    // Display order of the test signals; derived (not state) so it is never stale for the current question
+    const randomIndexes = useMemo(() => getRandomIndexes(question.testSignals), [question]);
 
 
     useEffect(() => {
         // Reset selectedOptions when question changes
-        setRandomIndexes(getRandomIndexes(question.testSignals.map((signal, index) => index)))
-        let newSelectedOptions = [];
-        if (question.shuffleTestSignals){
-            newSelectedOptions = shuffleArrayByIndexes(Array(question.testSignals.length).fill(""), randomIndexes);
-        }
-        else {
-            newSelectedOptions = Array(question.testSignals.length).fill("");
-        }
+        let newSelectedOptions = Array(question.testSignals.length).fill("");
         question.references?.forEach((reference, referenceIndex) => {
             newSelectedOptions['reference' + referenceIndex] = "";
         }
@@ -33,7 +27,7 @@ export default function Question({ question, questionIndex, testResults, setTest
 
     useEffect(() => {
         // Check if all audio signals are tested
-        let allAudioTested = selectedOptions.length === question.testSignals.length && selectedOptions.every(option => option !== "");
+        let allAudioTested = selectedOptions.length === question.testSignals.length && selectedOptions.every(option => option !== "" && option !== undefined);
         if (question.anchors && question.anchorEvaluated){
             const anchorsEvaluated = question.anchors.map((anchor, anchorIndex) => {
                 return selectedOptions['anchor' + anchorIndex]
