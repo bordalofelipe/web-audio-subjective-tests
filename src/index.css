@@ -40,8 +40,23 @@ code {
   font-size: var(--font-size-label);
 }
 
+.App .ui-label,
+.App .MuiSlider-root .MuiSlider-markLabel {
+  color: var(--color-label);
+  letter-spacing: normal;
+}
+
+.App .ui-card {
+  color: var(--color-text);
+}
+
 .App .ui-button {
   font-size: var(--font-size-button);
+  background-color: var(--color-accent);
+}
+
+.App .MuiSlider-root .MuiSlider-valueLabel {
+  background-color: var(--color-accent);
 }
 
 .MuiSlider-markLabel {

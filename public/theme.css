@@ -13,4 +13,8 @@
 
   --font-weight-title: 700;
   --font-weight-prompt: 500;
+
+  --color-text: #616161;     /* titles, descriptions, prompts */
+  --color-label: #616161;    /* scale labels: slider marks and borders, options */
+  --color-accent: #2196f3;   /* buttons and answered sliders */
 }

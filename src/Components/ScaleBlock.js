@@ -55,7 +55,7 @@ export default function ScaleBlock({question, handleOptionSelect, audioIndex, qu
         return (
         <Box className='flex flex-row' sx={{ width: 500, paddingX:5, wordWrap:"break-word" }}>
 
-            <p className="ui-label mr-2 translate-y-8">{question.scale.borderLabels? question.scale.borderLabels[0]: null}</p>
+            <p className="ui-label self-end mr-4">{question.scale.borderLabels? question.scale.borderLabels[0]: null}</p>
             <Slider
     
               aria-label="Temperature"
@@ -66,11 +66,11 @@ export default function ScaleBlock({question, handleOptionSelect, audioIndex, qu
               marks={marks}
               onChange={(e) =>{console.log(e); handleOptionSelect(e.target.value, audioIndex)}}
               //color={selectedOptions[audioIndex] && selectedOptions[audioIndex] !== '' ? 'primary':'gray'}
-              sx={{color: selectedOptions[audioIndex] && selectedOptions[audioIndex] !== '' ? 'primary':'gray'}}
+              sx={{color: selectedOptions[audioIndex] && selectedOptions[audioIndex] !== '' ? 'var(--color-accent)':'gray'}}
               min={question.scale.range[0]}
               max={question.scale.range[1]}
             />
-            <p className="ui-label mr-2 translate-y-8">{question.scale.borderLabels? question.scale.borderLabels[1]: null}</p>
+            <p className="ui-label self-end ml-4">{question.scale.borderLabels? question.scale.borderLabels[1]: null}</p>
           </Box>
           
         )
