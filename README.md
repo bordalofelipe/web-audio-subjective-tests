@@ -2,21 +2,44 @@
 
 The idea of this project is to give an easy-to-use web-interface to run subjective audio tests.
 
-## Installation
-This interface is tested under node.js v21.4.0 and react v18.2.0. To start, install [node.js](https://nodejs.org/en/).
+- [Usage](#usage) – for researchers who want to run a test.
+- [Development](#development) – for contributors who want to modify the interface.
 
-Please run ```npm install``` inside the repository folder to install all dependencies needed.
+## Usage
 
-## Setup
-All configuration and tests setup shall be done by modifying the file ```public/subjective_test_config.json```.
+No Node.js is required.
 
-## Appearance
-Font family, font sizes, weights and colors are defined as CSS variables in ```public/theme.css```. This file is not bundled, so it can also be edited directly in a production build (the ```theme.css``` next to ```index.html```) without rebuilding.
+1. Download `subjective-tests.zip` from the latest [Release](../../releases) and unzip it.
+2. Edit `subjective_test_config.json` to set up your test and put your audio files in `test_signals/`. Paths in the config are relative to the unzipped folder. No rebuild is needed.
+3. Serve the folder with any static web server (nginx, Apache, `npx serve`, ...). It works from the server root or from a subfolder. Opening `index.html` directly from disk does not work.
+4. Participants open the server address in a browser. At the end of the test, an `answers.csv` file is downloaded on their computer, and they send it back to you.
 
-## Running Tests
+Example nginx server block:
+```
+server {
+    listen 80;
+    root /var/www/subjective-tests;
+    index index.html;
+}
+```
 
-In the project directory, you can run:
+### Appearance
+Font family, font sizes, weights and colors are CSS variables in `theme.css` (`public/theme.css` in the repository). The file is not bundled, so you can edit the one next to `index.html` in the unzipped folder, without rebuilding.
+
+## Development
+
+This interface is built with node.js v24 and react v18.2.0. Install [node.js](https://nodejs.org/en/) and run `npm install` inside the repository folder.
+
+The test configuration lives in `public/subjective_test_config.json`.
 
 ### `npm start`
 
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Runs the app in development mode. Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+
+### `npm run build`
+
+Builds the app for production into the `build` folder.
+
+### Releases
+
+Pushing a tag such as `v1.0.0` triggers the "Build and release" GitHub Actions workflow, which builds the app and attaches `subjective-tests.zip` to a GitHub Release. The workflow can also be run manually to get the zip as a workflow artifact.
