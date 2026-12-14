@@ -55,12 +55,22 @@ export default function ScaleBlock({question, handleOptionSelect, audioIndex, qu
         )
     }
     if (question.scale.type === 'continuous'){
-        const marks = question.scale.labels.map((label, index) => {
+        const { labels, values, range } = question.scale;
+        const marks = labels.map((label, index) => {
             return {
-                value: question.scale.values[index],
+                value: values[index],
                 label: label
             }
         })
+        // With more values than labels, the values are the edges of bands: center each label in its band.
+        // Otherwise each label stays on its own value.
+        const labelStyles = {};
+        if (values?.length > labels.length) {
+            labels.forEach((label, index) => {
+                const halfBand = (values[index + 1] - values[index]) / 2 / (range[1] - range[0]);
+                labelStyles[`& .MuiSlider-markLabel[data-index="${index}"]`] = { marginLeft: `${halfBand * 100}%` };
+            });
+        }
 
         return (
         <div className="scale-continuous">
@@ -72,7 +82,7 @@ export default function ScaleBlock({question, handleOptionSelect, audioIndex, qu
               valueLabelDisplay="off"
               marks={marks}
               onChange={(e) => handleOptionSelect(e.target.value, audioIndex)}
-              sx={{color: answered ? 'var(--color-accent)' : 'gray'}}
+              sx={{color: answered ? 'var(--color-accent)' : 'gray', ...labelStyles}}
               min={question.scale.range[0]}
               max={question.scale.range[1]}
             />

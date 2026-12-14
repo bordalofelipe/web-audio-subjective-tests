@@ -69,4 +69,18 @@ describe('continuous scale', () => {
     fireEvent.change(screen.getAllByRole('slider')[1], { target: { value: 0 } });
     expect(submit).toBeEnabled();
   });
+
+  const labelMargins = async (labels, values) => {
+    renderQuestion(makeQuestion(1, { scale: continuous(labels, values) }));
+    return Promise.all(labels.map(async (label) => getComputedStyle(await screen.findByText(label)).marginLeft));
+  };
+
+  test('centers each label in its band when the values are band edges', async () => {
+    expect(await labelMargins(['Bad', 'Fair', 'Good'], [0, 20, 60, 100])).toEqual(['10%', '20%', '20%']);
+  });
+
+  test('keeps each label on its value when there is one per value', async () => {
+    const margins = await labelMargins(['low', 'mid', 'high'], [0, 50, 100]);
+    margins.forEach((margin) => expect(['', '0', '0px']).toContain(margin));
+  });
 });

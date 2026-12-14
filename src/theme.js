@@ -48,7 +48,6 @@ const theme = createTheme({
           fontSize: 'var(--font-size-label)',
           color: 'var(--color-label)',
           letterSpacing: 'normal',
-          marginLeft: '10%',
           '&.MuiSlider-markLabelActive': { color: 'var(--color-label)' },
         },
       },
