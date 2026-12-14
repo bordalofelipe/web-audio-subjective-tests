@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Question from './Question';
 
@@ -50,5 +50,23 @@ describe('submit button with shuffled test signals', () => {
       expect(await screen.findByRole('button', { name: 'Submit' })).toBeDisabled();
       unmount();
     }
+  });
+});
+
+describe('continuous scale', () => {
+  const continuous = (labels, values) => ({ type: 'continuous', labels, values, range: [0, 100] });
+
+  test.each([
+    ['anchor', { anchors: ['test_signals/anchor.wav'], anchorEvaluated: true }],
+    ['reference', { references: ['test_signals/reference.wav'], referenceEvaluated: true }],
+  ])('accepts a rating of 0 for the %s', async (role, overrides) => {
+    renderQuestion(makeQuestion(1, { scale: continuous([''], [0, 100]), shuffleTestSignals: false, ...overrides }));
+    const submit = await screen.findByRole('button', { name: 'Submit' });
+
+    const sliders = screen.getAllByRole('slider');
+    fireEvent.change(sliders[0], { target: { value: 0 } });
+    expect(submit).toBeDisabled();
+    fireEvent.change(screen.getAllByRole('slider')[1], { target: { value: 0 } });
+    expect(submit).toBeEnabled();
   });
 });

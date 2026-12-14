@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Button from '@mui/material/Button';
 import AudioTestBlock from './AudioTestBlock';
-import { getRandomIndexes, shuffle, shuffleArrayByIndexes } from '../utils/general';
+import { getRandomIndexes, isAnswered, shuffle, shuffleArrayByIndexes } from '../utils/general';
 
 export default function Question({ question, questionIndex, testResults, setTestResults }) {
     const [selectedOptions, setSelectedOptions] = useState([]);
@@ -27,17 +27,17 @@ export default function Question({ question, questionIndex, testResults, setTest
 
     useEffect(() => {
         // Check if all audio signals are tested
-        let allAudioTested = selectedOptions.length === question.testSignals.length && selectedOptions.every(option => option !== "" && option !== undefined);
+        let allAudioTested = selectedOptions.length === question.testSignals.length && selectedOptions.every(isAnswered);
         if (question.anchors && question.anchorEvaluated){
             const anchorsEvaluated = question.anchors.map((anchor, anchorIndex) => {
                 return selectedOptions['anchor' + anchorIndex]
-            }).every(option => option && option !== "")
+            }).every(isAnswered)
             allAudioTested = allAudioTested && anchorsEvaluated
         }
         if (question.references && question.referenceEvaluated){
             const referencesEvaluated = question.references.map((reference, referenceIndex) => {
                 return selectedOptions['reference' + referenceIndex]
-            }).every(option => option && option !== "")
+            }).every(isAnswered)
             allAudioTested = allAudioTested && referencesEvaluated
         }
         

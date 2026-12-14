@@ -32,4 +32,9 @@ function shuffleArrayByIndexes(array, indexes){
     return newArray
 }
 
-export {shuffle,getRandomIndexes,shuffleArrayByIndexes}
+// 0 is a valid rating: only empty or missing values count as unanswered
+function isAnswered(option){
+    return option !== "" && option !== undefined
+}
+
+export {shuffle,getRandomIndexes,shuffleArrayByIndexes,isAnswered}
